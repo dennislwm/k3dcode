@@ -35,13 +35,14 @@ k8s_dash: check_env
 
 here_add: check_env
 	helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard
-	helm repo add aigateway https://gitlab.com/api/v4/projects/gitlab-org%2fcharts%2fai-gateway-helm-chart/packages/helm/develchart/packages/helm/devel
+	helm repo add ai-gateway https://gitlab.com/api/v4/projects/gitlab-org%2fcharts%2fai-gateway-helm-chart/packages/helm/devel
+	helm repo update
 
 hein_dash: check_env
 	helm install -n $(KU_NAMESPACE) dashboard kubernetes-dashboard/kubernetes-dashboard
 
 hein_ai: check_env
-	helm install -n $(KU_NAMESPACE) aigateway aigateway/ai-gateway --version 0.5.0
+	helm install -n $(KU_NAMESPACE) aigateway ai-gateway/ai-gateway --version 0.5.0
 
 he_ls: check_env
 	helm list
